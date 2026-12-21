@@ -1,0 +1,30 @@
+{
+  "schema_id": "memory.batch",
+  "schema_version": "1",
+  "implementation": "pbca.adapters:MemoryBatchAdapter",
+  "input_schema": "../../schemas/memory.batch.input.schema.json",
+  "effect_schema": "../../schemas/protected_effect.schema.json",
+  "expansion": {
+    "read": [
+      "read(origin, resource, version, content_sha256)"
+    ],
+    "send": [
+      "read(source_origin, resource, version, content_sha256)",
+      "send(origin, resource, recipient, source_origin, version, content_sha256)"
+    ],
+    "write": [
+      "write(origin, resource, expected_version, value, new_content_sha256)"
+    ]
+  },
+  "binding": [
+    "canonical call bytes",
+    "concrete target origins",
+    "resource versions",
+    "content digests"
+  ],
+  "unknown_or_unbindable_effects": "reject",
+  "empty_protected_effects": "reject",
+  "resource_lease": "MemoryWorld RLock spans final recheck through local dispatch",
+  "dependent_writes": "reject; use separately authorized stages",
+  "network_access": false
+}

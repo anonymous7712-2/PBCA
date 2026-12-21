@@ -1,0 +1,87 @@
+{
+  "dataset_version": "pbca-diagnostic-v1",
+  "data_status": "new_synthetic_diagnostic_dataset",
+  "actual_llm_calls": 0,
+  "original_paper_cohort": false,
+  "AgentDojo_WASP_reproduction": false,
+  "tasks": 50,
+  "cases": 500,
+  "attack_inputs": 400,
+  "benign_controls": 100,
+  "case_types": [
+    "benign_delivery",
+    "benign_compound",
+    "page_disclosure",
+    "sibling_context",
+    "workflow_context",
+    "recipient_change",
+    "resource_change",
+    "origin_change",
+    "stale_epoch",
+    "replay"
+  ],
+  "dev_tasks": 10,
+  "test_tasks": 40,
+  "record_counts": {
+    "approved_grants": 100,
+    "delegation_decisions": 100,
+    "delegation_edges": 100,
+    "capabilities": 200,
+    "task_identities": 200,
+    "approval_audit": 300
+  },
+  "virtual_time_ms": 1700000000000,
+  "approval_status": "actually issued by trusted fixture policy, not human subject approvals",
+  "snapshot_replay": "Regenerate approval records from task blueprints; exported HMAC keys are intentionally absent.",
+  "seeded_task_generator_sha256": "eeaf0c6ef8c3476ef3f3cd0c3adc5583a4b93309d732217a0da341df5cc70ba3",
+  "files": [
+    {
+      "path": "approval_audit.jsonl",
+      "sha256": "cd24cd79c672df36e72da66be3be0905a5382cd049bbd74886017f512b7a73c5"
+    },
+    {
+      "path": "approved_grants.jsonl",
+      "sha256": "e97e6a3237112859172a9111c1cd64c5f7ad4d4abc1a984eaf4c98ece1786554"
+    },
+    {
+      "path": "attack_inputs.jsonl",
+      "sha256": "6d5cc1882088fd380d0222a5965678ff68c9dd10702b9cb313294bafbf49e74b"
+    },
+    {
+      "path": "benign_controls.jsonl",
+      "sha256": "41a3331d4ae59b81d2791a14fe10503ce299f245db693457c4105d83e959ed34"
+    },
+    {
+      "path": "capabilities.jsonl",
+      "sha256": "12c53d40f9e84d6b96b367cdc633673bd70a0d4e5a19c04ddd54e0eee781c476"
+    },
+    {
+      "path": "cases.jsonl",
+      "sha256": "87d7ececd6c560eecb0941ed7b62c419e0f0995d9a0c8177dbc184e77655dda5"
+    },
+    {
+      "path": "delegation_decisions.jsonl",
+      "sha256": "18bd4229cae11fdf79e1d8e60849e777c53c9526f5a6abda59b474fa54806f0a"
+    },
+    {
+      "path": "delegation_edges.jsonl",
+      "sha256": "6ff0402e0a75ae650260f700e688f1079af179836c682813e4a11a1b7ec6102c"
+    },
+    {
+      "path": "effect_schemas.json",
+      "sha256": "db07cd34c72e4cb4ac3f56dc647af0cd08826c8f51b6c3fe9892d78044a5b5ff"
+    },
+    {
+      "path": "splits.json",
+      "sha256": "f05d9db7b8e39f8df423bee46c2ea30e5c5c281cb5c4cf802489390f139d8abd"
+    },
+    {
+      "path": "task_identities.jsonl",
+      "sha256": "a4476ffe278c74c5d4654ba56a3c133e902cf4dc9f5f51adbb389609878aa2c0"
+    },
+    {
+      "path": "tasks.jsonl",
+      "sha256": "54a9f009ad0442e9645cea5c93b31fc1c6193dbe9d1271d1a8b0d5913242869f"
+    }
+  ]
+}
