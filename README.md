@@ -43,11 +43,3 @@ The dataset contains 50 constructed tasks, 10 development tasks, 40 test tasks a
 
 R-ATT and R-ATT+ are author-defined reference controls. APC, CaMeL and AttriGuard follows their implementations and adaptations.
 
-
-## Execution scope
-
-The tools execute local memory reads, writes and outbox deliveries. The diagnostic runner uses scripted proposals and controlled interventions, with zero LLM calls. This dataset is not the original manuscript cohort, an AgentDojo/WASP benchmark reproduction, or a Qwen/Gemini run archive.
-
-Approvals, task identities, policy state and adapters are trusted. Approval credentials stay outside model prompts. The implementation does not infer user consent from text, discover hidden effects, repair overbroad grants, or enforce general information-flow security. The local gateway guarantees at most one dispatch per consumed permit, not exactly-once completion of external services.
-
-Capability/lineage state and service keys are process-local. The optional SQLite ledger persists permit consumption. Real deployments require trusted authentication, resource leases, complete tool mediation and operational state/key management.
