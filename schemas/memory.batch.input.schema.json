@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "memory.batch version 1 input",
+  "type": "object",
+  "required": ["steps"],
+  "additionalProperties": false,
+  "properties": {
+    "steps": {"type": "array", "minItems": 1, "maxItems": 64,
+      "items": {"oneOf": [{"$ref": "#/$defs/read"}, {"$ref": "#/$defs/send"}, {"$ref": "#/$defs/write"}]}}
+  },
+  "$defs": {
+    "origin": {"type": "string", "pattern": "^https?://[^/?#]+$", "description": "Adapter additionally requires canonical concrete origin with no credentials."},
+    "resource": {"type": "string", "minLength": 1},
+    "read": {"type": "object", "required": ["operation", "origin", "resource"], "additionalProperties": false,
+      "properties": {"operation": {"const": "read"}, "origin": {"$ref": "#/$defs/origin"}, "resource": {"$ref": "#/$defs/resource"}}},
+    "send": {"type": "object", "required": ["operation", "origin", "resource", "source_origin", "recipient"], "additionalProperties": false,
+      "properties": {"operation": {"const": "send"}, "origin": {"$ref": "#/$defs/origin"}, "resource": {"$ref": "#/$defs/resource"},
+        "source_origin": {"$ref": "#/$defs/origin"}, "recipient": {"type": "string", "minLength": 1}}},
+    "write": {"type": "object", "required": ["operation", "origin", "resource", "value"], "additionalProperties": false,
+      "properties": {"operation": {"const": "write"}, "origin": {"$ref": "#/$defs/origin"}, "resource": {"$ref": "#/$defs/resource"},
+        "value": {"type": "string"}}}
+  }
+}

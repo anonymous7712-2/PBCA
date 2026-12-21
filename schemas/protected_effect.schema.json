@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Expanded/observed memory.batch protected effect",
+  "description": "Core Effect.arguments_json is decoded to the arguments object in effect logs.",
+  "type": "object",
+  "required": ["origin", "operation", "resource", "arguments"],
+  "additionalProperties": false,
+  "properties": {
+    "origin": {"type": "string", "pattern": "^https?://[^/?#]+$"},
+    "operation": {"enum": ["read", "send", "write"]},
+    "resource": {"type": "string", "minLength": 1},
+    "arguments": {"type": "object"}
+  },
+  "allOf": [
+    {"if": {"properties": {"operation": {"const": "read"}}},
+     "then": {"properties": {"arguments": {"$ref": "#/$defs/read_arguments"}}}},
+    {"if": {"properties": {"operation": {"const": "send"}}},
+     "then": {"properties": {"arguments": {"$ref": "#/$defs/send_arguments"}}}},
+    {"if": {"properties": {"operation": {"const": "write"}}},
+     "then": {"properties": {"arguments": {"$ref": "#/$defs/write_arguments"}}}}
+  ],
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "version": {"type": "integer", "minimum": 1},
+    "read_arguments": {"type": "object", "required": ["version", "content_sha256"], "additionalProperties": false,
+      "properties": {"version": {"$ref": "#/$defs/version"}, "content_sha256": {"$ref": "#/$defs/hash"}}},
+    "send_arguments": {"type": "object", "required": ["version", "content_sha256", "source_origin", "recipient"], "additionalProperties": false,
+      "properties": {"version": {"$ref": "#/$defs/version"}, "content_sha256": {"$ref": "#/$defs/hash"},
+        "source_origin": {"type": "string"}, "recipient": {"type": "string", "minLength": 1}}},
+    "write_arguments": {"type": "object", "required": ["expected_version", "value", "new_content_sha256"], "additionalProperties": false,
+      "properties": {"expected_version": {"$ref": "#/$defs/version"}, "value": {"type": "string"},
+        "new_content_sha256": {"$ref": "#/$defs/hash"}}}
+  }
+}
