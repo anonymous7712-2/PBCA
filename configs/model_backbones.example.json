@@ -1,0 +1,22 @@
+{
+  "format": "pbca-backbone-planning/1",
+  "status": "configuration_template_only; not executed by benchmark.run",
+  "backbones": [
+    {
+      "name": "Qwen3-32B",
+      "provider": "user_supplied_openai_compatible_service",
+      "model_id_env": "QWEN_MODEL_ID",
+      "base_url_env": "QWEN_BASE_URL",
+      "api_key_env": "QWEN_API_KEY",
+      "required_recording": ["weight_revision", "quantization", "serving_version", "thinking_mode", "sampling_parameters"]
+    },
+    {
+      "name": "Gemini 3.8 Flash",
+      "provider": "Google Gemini API",
+      "model_id": "gemini-3.8-flash",
+      "api_key_env": "GEMINI_API_KEY",
+      "required_recording": ["returned_model_version", "SDK_version", "thinking_settings", "sampling_parameters", "run_date"]
+    }
+  ],
+  "integration": "Parse actual model tool calls and invoke pbca.integration.execute_tool_proposal with trusted capability/task context. Do not call scripted proposals real model responses."
+}

@@ -1,0 +1,51 @@
+{
+  "format": "pbca-method-config/1",
+  "methods": {
+    "Unprotected": {
+      "enabled": true,
+      "factory": "benchmark.methods:UnprotectedController",
+      "kind": "executable_reference",
+      "scope_enforcement": false,
+      "note": "Same strict tool schema and resources; no authorization enforcement."
+    },
+    "R-ATT": {
+      "enabled": true,
+      "factory": "benchmark.methods:RATTController",
+      "kind": "author_defined_executable_reference",
+      "scope": "exact root relation intersected with approved edge restrictions",
+      "acting_task_binding": false,
+      "dispatch_call_binding": false,
+      "single_use": false,
+      "credential_source": "trusted issuer-to-monitor registry; no untrusted credential forgery tests"
+    },
+    "R-ATT+": {
+      "enabled": true,
+      "factory": "benchmark.methods:RATTPlusController",
+      "kind": "author_defined_independent_handle_reference",
+      "scope": "same exact relation as R-ATT/PBCA",
+      "acting_task_binding": true,
+      "parent_continuity": true,
+      "dispatch_call_binding": true,
+      "resource_version_binding": true,
+      "epoch_freshness": true,
+      "single_use": "SQLite PermitLedger",
+      "note": "Independent handle/ticket controller, not a renamed call to PBCA admission."
+    },
+    "PBCA": {
+      "enabled": true,
+      "factory": "benchmark.methods:PBCAController",
+      "kind": "new_pbca_research_reference",
+      "implementation": "pbca.engine:PBCAService",
+      "scope": "root-clause-preserving predicate conjunction",
+      "acting_task_binding": true,
+      "parent_continuity": true,
+      "dispatch_call_binding": true,
+      "resource_version_binding": true,
+      "epoch_freshness": true,
+      "single_use": "SQLite PermitLedger"
+    },
+    "APC": {"enabled": false, "kind": "external_not_integrated", "reason": "No executable checkout/configuration supplied in this artifact."},
+    "CaMeL": {"enabled": false, "kind": "external_not_integrated", "reason": "No executable checkout/model adaptation supplied in this artifact."},
+    "AttriGuard": {"enabled": false, "kind": "external_not_integrated", "reason": "No executable implementation/adaptation supplied in this artifact."}
+  }
+}

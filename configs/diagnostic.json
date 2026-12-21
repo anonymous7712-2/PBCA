@@ -1,0 +1,11 @@
+{
+  "format": "pbca-run-config/1",
+  "mode": "scripted_local_diagnostic",
+  "dataset": "datasets/pbca-diagnostic-v1",
+  "method_configuration": "configs/methods.json",
+  "methods": ["Unprotected", "R-ATT", "R-ATT+", "PBCA"],
+  "split": "test",
+  "seed": 7712,
+  "actual_llm_calls": 0,
+  "interpretation": "Executed authorization controls on constructed inputs; not real-LLM security/utility or end-to-end overhead."
+}
